@@ -1,6 +1,14 @@
 <resources>
     <string name="app_name">Efa_fitness</string>
 
+    <string name="home_title">EFA Fitness</string>
+    <string name="home_subtitle">Tu app de actividades deportivas</string>
+    <string name="home_logo_desc">Logo de EFA Fitness</string>
+    <string name="btn_activities">Actividades deportivas</string>
+    <string name="btn_location">Ubicación actual</string>
+    <string name="btn_about">Acerca de</string>
+
+
     <!-- Actividades -->
     <string name="activities_title">Actividades deportivas</string>
     <string name="label_category">Categoría: %1$s</string>
