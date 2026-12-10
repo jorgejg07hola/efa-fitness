@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">Efa_fitness</string>
+
+    <!-- Actividades -->
+    <string name="activities_title">Actividades deportivas</string>
+    <string name="label_category">Categoría: %1$s</string>
+    <string name="toast_activity_selected">Has pulsado: %1$s</string>
+    <string name="act_yoga_name">Yoga</string>
+    <string name="act_yoga_desc">Ejercicios de respiración, equilibrio y estiramiento.</string>
+    <string name="act_spinning_name">Spinning</string>
+    <string name="act_spinning_desc">Ciclismo indoor al ritmo de la música.</string>
+    <string name="act_natacion_name">Natación</string>
+    <string name="act_natacion_desc">Entrenamiento completo en la piscina.</string>
+    <string name="act_crossfit_name">CrossFit</string>
+    <string name="act_crossfit_desc">Entrenamiento funcional de alta intensidad.</string>
+    <string name="act_futbol_name">Fútbol sala</string>
+    <string name="act_futbol_desc">Partidos en equipo en pista cubierta.</string>
+    <string-array name="categorias">
+        <item>Cardio</item>
+        <item>Fuerza</item>
+        <item>Flexibilidad</item>
+        <item>Acuático</item>
+        <item>Deporte de equipo</item>
+    </string-array>
 </resources>
