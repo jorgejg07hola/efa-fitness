@@ -34,6 +34,7 @@ public class UbicacionActivity extends AppCompatActivity {
 
     private TextView tvUbicacion;
     private Button btnObtenerUbicacion;
+    private Button btnVolver;
     private LocationManager locationManager;
     private LocationListener locationListener;
 
@@ -68,9 +69,11 @@ public class UbicacionActivity extends AppCompatActivity {
 
         tvUbicacion = findViewById(R.id.tvUbicacion);
         btnObtenerUbicacion = findViewById(R.id.btnObtenerUbicacion);
+        btnVolver = findViewById(R.id.btnVolver);
         locationManager = (LocationManager) getSystemService(LOCATION_SERVICE);
 
         btnObtenerUbicacion.setOnClickListener(v -> verificarPermisosYObtenerUbicacion());
+        btnVolver.setOnClickListener(v -> finish());
     }
 
     private boolean tienePermisoFine() {
