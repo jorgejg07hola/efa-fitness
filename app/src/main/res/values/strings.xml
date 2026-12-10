@@ -22,4 +22,15 @@
         <item>Acuático</item>
         <item>Deporte de equipo</item>
     </string-array>
+
+    <!-- Ubicación -->
+    <string name="ubicacion_titulo">Ubicación actual</string>
+    <string name="ubicacion_btn_obtener">Obtener ubicación</string>
+    <string name="ubicacion_estado_inicial">Pulsa el botón para obtener tu ubicación actual.</string>
+    <string name="ubicacion_solicitando">Obteniendo ubicación...</string>
+    <string name="ubicacion_permiso_denegado">Permiso de ubicación denegado. No se puede obtener la posición.</string>
+    <string name="ubicacion_gps_desactivado">Activa el GPS o la ubicación del dispositivo.</string>
+    <string name="ubicacion_no_disponible">No se ha podido obtener una ubicación en este momento.</string>
+    <string name="ubicacion_formato">Latitud: %.6f\nLongitud: %.6f</string>
+    <string name="ubicacion_formato_con_direccion">Latitud: %.6f\nLongitud: %.6f\nLugar: %s</string>
 </resources>
