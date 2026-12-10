@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:contentDescription="@string/home_logo_desc"
+            android:src="@drawable/logo_efa" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/about_title"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/AboutLabel"
+            android:text="@string/about_app_label" />
+
+        <TextView
+            style="@style/AboutValue"
+            android:text="@string/about_app_value" />
+
+        <TextView
+            style="@style/AboutLabel"
+            android:text="@string/about_version_label" />
+
+        <TextView
+            android:id="@+id/tvVersion"
+            style="@style/AboutValue" />
+
+        <TextView
+            style="@style/AboutLabel"
+            android:text="@string/about_purpose_label" />
+
+        <TextView
+            style="@style/AboutValue"
+            android:text="@string/about_purpose_value" />
+
+        <TextView
+            style="@style/AboutLabel"
+            android:text="@string/about_school_label" />
+
+        <TextView
+            style="@style/AboutValue"
+            android:text="@string/about_school_value" />
+
+        <TextView
+            style="@style/AboutLabel"
+            android:text="@string/about_module_label" />
+
+        <TextView
+            style="@style/AboutValue"
+            android:text="@string/about_module_value" />
+
+        <Button
+            android:id="@+id/btnVolver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_back_home" />
+
+    </LinearLayout>
+</ScrollView>
