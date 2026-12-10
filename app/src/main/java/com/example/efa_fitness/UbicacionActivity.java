@@ -1,7 +1,6 @@
 package com.example.efa_fitness;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.pm.PackageManager;
 import android.location.Address;
 import android.location.Geocoder;
@@ -9,6 +8,8 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -26,6 +27,8 @@ import androidx.core.view.WindowInsetsCompat;
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class UbicacionActivity extends AppCompatActivity {
 
@@ -33,6 +36,9 @@ public class UbicacionActivity extends AppCompatActivity {
     private Button btnObtenerUbicacion;
     private LocationManager locationManager;
     private LocationListener locationListener;
+
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     private final ActivityResultLauncher<String[]> requestLocationPermissionsLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
@@ -67,13 +73,18 @@ public class UbicacionActivity extends AppCompatActivity {
         btnObtenerUbicacion.setOnClickListener(v -> verificarPermisosYObtenerUbicacion());
     }
 
-    private void verificarPermisosYObtenerUbicacion() {
-        boolean tieneFine = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
+    private boolean tienePermisoFine() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED;
-        boolean tieneCoarse = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
-                == PackageManager.PERMISSION_GRANTED;
+    }
 
-        if (tieneFine || tieneCoarse) {
+    private boolean tienePermisoCoarse() {
+        return ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void verificarPermisosYObtenerUbicacion() {
+        if (tienePermisoFine() || tienePermisoCoarse()) {
             obtenerUbicacion();
         } else {
             requestLocationPermissionsLauncher.launch(new String[]{
@@ -83,10 +94,16 @@ public class UbicacionActivity extends AppCompatActivity {
         }
     }
 
-    @SuppressLint("MissingPermission")
     private void obtenerUbicacion() {
         if (locationManager == null) {
             tvUbicacion.setText(R.string.ubicacion_no_disponible);
+            return;
+        }
+
+        if (!tienePermisoFine() && !tienePermisoCoarse()) {
+            String mensaje = getString(R.string.ubicacion_permiso_denegado);
+            tvUbicacion.setText(mensaje);
+            Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -125,32 +142,44 @@ public class UbicacionActivity extends AppCompatActivity {
             }
         };
 
-        if (gpsActivado) {
-            locationManager.requestLocationUpdates(
-                    LocationManager.GPS_PROVIDER,
-                    1000L,
-                    1f,
-                    locationListener
-            );
-        }
-        if (redActivada) {
-            locationManager.requestLocationUpdates(
-                    LocationManager.NETWORK_PROVIDER,
-                    1000L,
-                    1f,
-                    locationListener
-            );
+        try {
+            if (gpsActivado && tienePermisoFine()) {
+                locationManager.requestLocationUpdates(
+                        LocationManager.GPS_PROVIDER,
+                        1000L,
+                        1f,
+                        locationListener
+                );
+            }
+            if (redActivada && (tienePermisoFine() || tienePermisoCoarse())) {
+                locationManager.requestLocationUpdates(
+                        LocationManager.NETWORK_PROVIDER,
+                        1000L,
+                        1f,
+                        locationListener
+                );
+            }
+        } catch (SecurityException e) {
+            String mensaje = getString(R.string.ubicacion_permiso_denegado);
+            tvUbicacion.setText(mensaje);
+            Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
         }
     }
 
-    @SuppressLint("MissingPermission")
     private Location buscarUltimaUbicacionConocida(boolean gpsActivado, boolean redActivada) {
-        Location ubicacionGps = gpsActivado
-                ? locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                : null;
-        Location ubicacionRed = redActivada
-                ? locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
-                : null;
+        Location ubicacionGps = null;
+        Location ubicacionRed = null;
+
+        try {
+            if (gpsActivado && tienePermisoFine()) {
+                ubicacionGps = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+            }
+            if (redActivada && (tienePermisoFine() || tienePermisoCoarse())) {
+                ubicacionRed = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+            }
+        } catch (SecurityException ignored) {
+            return null;
+        }
 
         if (ubicacionGps != null && ubicacionRed != null) {
             return ubicacionGps.getTime() >= ubicacionRed.getTime() ? ubicacionGps : ubicacionRed;
@@ -161,16 +190,22 @@ public class UbicacionActivity extends AppCompatActivity {
     private void mostrarUbicacion(Location location) {
         double latitud = location.getLatitude();
         double longitud = location.getLongitude();
-        String direccion = obtenerNombreLugar(latitud, longitud);
 
-        String texto;
-        if (direccion != null && !direccion.isEmpty()) {
-            texto = getString(R.string.ubicacion_formato_con_direccion, latitud, longitud, direccion);
-        } else {
-            texto = getString(R.string.ubicacion_formato, latitud, longitud);
-        }
+        executorService.execute(() -> {
+            String direccion = obtenerNombreLugar(latitud, longitud);
+            String texto;
+            if (direccion != null && !direccion.isEmpty()) {
+                texto = getString(R.string.ubicacion_formato_con_direccion, latitud, longitud, direccion);
+            } else {
+                texto = getString(R.string.ubicacion_formato, latitud, longitud);
+            }
 
-        tvUbicacion.setText(texto);
+            mainHandler.post(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    tvUbicacion.setText(texto);
+                }
+            });
+        });
     }
 
     private String obtenerNombreLugar(double latitud, double longitud) {
@@ -204,5 +239,12 @@ public class UbicacionActivity extends AppCompatActivity {
     protected void onStop() {
         super.onStop();
         limpiarListenerActual();
+    }
+
+    @Override
+    protected void onDestroy() {
+        limpiarListenerActual();
+        executorService.shutdownNow();
+        super.onDestroy();
     }
 }
