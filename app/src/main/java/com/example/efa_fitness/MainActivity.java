@@ -1,6 +1,8 @@
 package com.example.efa_fitness;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +22,18 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button btnActividades = findViewById(R.id.btnActividades);
+        Button btnUbicacion = findViewById(R.id.btnUbicacion);
+        Button btnAcercaDe = findViewById(R.id.btnAcercaDe);
+
+        btnActividades.setOnClickListener(v ->
+                startActivity(new Intent(this, ActividadesActivity.class)));
+
+        btnUbicacion.setOnClickListener(v ->
+                startActivity(new Intent(this, UbicacionActivity.class)));
+
+        btnAcercaDe.setOnClickListener(v ->
+                startActivity(new Intent(this, AcercaDeActivity.class)));
     }
 }
