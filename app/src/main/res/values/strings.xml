@@ -30,6 +30,18 @@
         <item>Acuático</item>
         <item>Deporte de equipo</item>
     </string-array>
+    <!-- Acerca de -->
+    <string name="about_title">Acerca de</string>
+    <string name="about_app_label">Aplicación</string>
+    <string name="about_app_value">EFA Fitness</string>
+    <string name="about_version_label">Versión</string>
+    <string name="about_purpose_label">Finalidad</string>
+    <string name="about_purpose_value">Gestionar actividades deportivas, consultar la ubicación actual del dispositivo y ver información sobre la aplicación.</string>
+    <string name="about_school_label">Centro educativo</string>
+    <string name="about_school_value">EFA Moratalaz</string>
+    <string name="about_module_label">Módulo</string>
+    <string name="about_module_value">Arquitecturas y Modelos para el Desarrollo Ágil (CFGS Desarrollo de Aplicaciones Multiplataforma)</string>
+    <string name="btn_back_home">Volver a la portada</string>
 
     <!-- Ubicación -->
     <string name="ubicacion_titulo">Ubicación actual</string>
