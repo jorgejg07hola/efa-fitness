@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Efa_fitness</string>
 
@@ -7,7 +8,6 @@
     <string name="btn_activities">Actividades deportivas</string>
     <string name="btn_location">Ubicación actual</string>
     <string name="btn_about">Acerca de</string>
-
 
     <!-- Actividades -->
     <string name="activities_title">Actividades deportivas</string>
@@ -41,7 +41,6 @@
     <string name="error_category">Selecciona una categoría</string>
     <string name="toast_activity_added">Actividad añadida: %1$s</string>
 
-
     <!-- Acerca de -->
     <string name="about_title">Acerca de</string>
     <string name="about_app_label">Aplicación</string>
@@ -57,7 +56,10 @@
 
     <!-- Ubicación -->
     <string name="ubicacion_titulo">Ubicación actual</string>
+    <string name="ubicacion_subtitulo">Coordenadas y dirección en tiempo real</string>
+    <string name="ubicacion_cabecera_tarjeta">Estado de GPS y dirección</string>
     <string name="ubicacion_btn_obtener">Obtener ubicación</string>
+    <string name="ubicacion_btn_volver">Volver</string>
     <string name="ubicacion_estado_inicial">Pulsa el botón para obtener tu ubicación actual.</string>
     <string name="ubicacion_solicitando">Obteniendo ubicación...</string>
     <string name="ubicacion_permiso_denegado">Permiso de ubicación denegado. No se puede obtener la posición.</string>
