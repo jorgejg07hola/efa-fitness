@@ -9,14 +9,52 @@
     <string name="btn_activities">Sports activities</string>
     <string name="btn_location">Current location</string>
     <string name="btn_about">About</string>
-    <!-- Actividades -->
 
+    <!-- Actividades -->
+    <string name="activities_title">Sports activities</string>
+    <string name="label_category">Category: %1$s</string>
+    <string name="toast_activity_selected">You tapped: %1$s</string>
+    <string name="act_yoga_name">Yoga</string>
+    <string name="act_yoga_desc">Breathing, balance and stretching exercises.</string>
+    <string name="act_spinning_name">Spinning</string>
+    <string name="act_spinning_desc">Indoor cycling to the beat of the music.</string>
+    <string name="act_natacion_name">Swimming</string>
+    <string name="act_natacion_desc">Full-body training in the pool.</string>
+    <string name="act_crossfit_name">CrossFit</string>
+    <string name="act_crossfit_desc">High-intensity functional training.</string>
+    <string name="act_futbol_name">Futsal</string>
+    <string name="act_futbol_desc">Team matches on an indoor court.</string>
+    <string-array name="categorias">
+        <item>Cardio</item>
+        <item>Strength</item>
+        <item>Flexibility</item>
+        <item>Aquatic</item>
+        <item>Team sport</item>
+    </string-array>
 
     <!-- Formulario -->
-
+    <string name="form_title">Add activity</string>
+    <string name="hint_name">Activity name</string>
+    <string name="hint_description">Description</string>
+    <string name="hint_category">Select a category</string>
+    <string name="btn_add">Add activity</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_category">Please select a category</string>
+    <string name="toast_activity_added">Activity added: %1$s</string>
 
     <!-- Ubicación -->
-
+    <string name="ubicacion_titulo">Current location</string>
+    <string name="ubicacion_subtitulo">Real-time coordinates and address</string>
+    <string name="ubicacion_cabecera_tarjeta">GPS status and address</string>
+    <string name="ubicacion_btn_obtener">Get location</string>
+    <string name="ubicacion_btn_volver">Back</string>
+    <string name="ubicacion_estado_inicial">Tap the button to get your current location.</string>
+    <string name="ubicacion_solicitando">Searching for location...</string>
+    <string name="ubicacion_permiso_denegado">Location permission denied. The position cannot be obtained.</string>
+    <string name="ubicacion_gps_desactivado">Enable GPS or device location.</string>
+    <string name="ubicacion_no_disponible">Could not get a location right now.</string>
+    <string name="ubicacion_formato">Latitude: %.6f\nLongitude: %.6f</string>
+    <string name="ubicacion_formato_con_direccion">Latitude: %.6f\nLongitude: %.6f\nPlace: %s</string>
 
     <!-- Acerca de -->
     <string name="about_title">About</string>
@@ -30,5 +68,4 @@
     <string name="about_module_label">Module</string>
     <string name="about_module_value">Agile Development Architectures and Models (Higher Vocational Training in Multiplatform Application Development)</string>
     <string name="btn_back_home">Back to home</string>
-
 </resources>
