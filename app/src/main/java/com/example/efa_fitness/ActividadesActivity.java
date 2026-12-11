@@ -1,7 +1,12 @@
 package com.example.efa_fitness;
 
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,11 +16,16 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class ActividadesActivity extends AppCompatActivity {
 
     private ArrayList<Actividad> actividades;
     private ActividadAdapter adapter;
+    private ListView lvActividades;
+    private EditText etNombre;
+    private EditText etDescripcion;
+    private Spinner spCategoria;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,7 +68,7 @@ public class ActividadesActivity extends AppCompatActivity {
                 categorias[4]
         ));
 
-        ListView lvActividades = findViewById(R.id.lvActividades);
+        lvActividades = findViewById(R.id.lvActividades);
         adapter = new ActividadAdapter(this, actividades);
         lvActividades.setAdapter(adapter);
 
@@ -70,5 +80,69 @@ public class ActividadesActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
         });
+
+        // Formulario
+        etNombre = findViewById(R.id.etNombre);
+        etDescripcion = findViewById(R.id.etDescripcion);
+        spCategoria = findViewById(R.id.spCategoria);
+
+        // Desplegable: primera opción = "Selecciona una categoría"
+        ArrayList<String> opciones = new ArrayList<>();
+        opciones.add(getString(R.string.hint_category));
+        opciones.addAll(Arrays.asList(categorias));
+
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                opciones
+        );
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spCategoria.setAdapter(spinnerAdapter);
+
+        Button btnAnadir = findViewById(R.id.btnAnadir);
+        btnAnadir.setOnClickListener(v -> anadirActividad());
+    }
+
+    private void anadirActividad() {
+        String nombre = etNombre.getText().toString().trim();
+        String descripcion = etDescripcion.getText().toString().trim();
+        int posicionCategoria = spCategoria.getSelectedItemPosition();
+
+        // Validación: no se da de alta sin todos los datos
+        boolean valido = true;
+        if (TextUtils.isEmpty(nombre)) {
+            etNombre.setError(getString(R.string.error_required));
+            valido = false;
+        }
+        if (TextUtils.isEmpty(descripcion)) {
+            etDescripcion.setError(getString(R.string.error_required));
+            valido = false;
+        }
+        if (posicionCategoria == 0) {
+            Toast.makeText(this, R.string.error_category, Toast.LENGTH_SHORT).show();
+            valido = false;
+        }
+
+        if (!valido) {
+            return;
+        }
+
+        // Alta de la actividad
+        String categoria = (String) spCategoria.getSelectedItem();
+        actividades.add(new Actividad(nombre, descripcion, categoria));
+        adapter.notifyDataSetChanged();
+        lvActividades.smoothScrollToPosition(actividades.size() - 1);
+
+        // Limpiar el formulario
+        etNombre.setText("");
+        etDescripcion.setText("");
+        spCategoria.setSelection(0);
+        etNombre.requestFocus();
+
+        Toast.makeText(
+                this,
+                getString(R.string.toast_activity_added, nombre),
+                Toast.LENGTH_SHORT
+        ).show();
     }
 }

@@ -30,6 +30,18 @@
         <item>Acuático</item>
         <item>Deporte de equipo</item>
     </string-array>
+
+    <!-- Formulario -->
+    <string name="form_title">Añadir actividad</string>
+    <string name="hint_name">Nombre de la actividad</string>
+    <string name="hint_description">Descripción</string>
+    <string name="hint_category">Selecciona una categoría</string>
+    <string name="btn_add">Añadir actividad</string>
+    <string name="error_required">Este campo es obligatorio</string>
+    <string name="error_category">Selecciona una categoría</string>
+    <string name="toast_activity_added">Actividad añadida: %1$s</string>
+
+
     <!-- Acerca de -->
     <string name="about_title">Acerca de</string>
     <string name="about_app_label">Aplicación</string>
