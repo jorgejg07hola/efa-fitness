@@ -3,8 +3,12 @@
     <string name="app_name">Efa_fitness</string>
 
     <!-- Portada -->
-
-
+    <string name="home_title">EFA Fitness</string>
+    <string name="home_subtitle">Your sports activities app</string>
+    <string name="home_logo_desc">EFA Fitness logo</string>
+    <string name="btn_activities">Sports activities</string>
+    <string name="btn_location">Current location</string>
+    <string name="btn_about">About</string>
     <!-- Actividades -->
 
 
